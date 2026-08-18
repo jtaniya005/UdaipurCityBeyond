@@ -1,0 +1,75 @@
+.celebrations {
+  position: relative;
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+  color: var(--white);
+  overflow: hidden;
+}
+
+.celebrations__bg {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: -1;
+}
+
+.celebrations__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%; /* Shifted up slightly to show the palace clearly */
+}
+
+.celebrations__overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(
+    to right,
+    rgba(10, 17, 26, 0.9) 0%,
+    rgba(10, 17, 26, 0.6) 40%,
+    rgba(10, 17, 26, 0.2) 100%
+  );
+}
+
+.celebrations__content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.celebrations__inner {
+  max-width: 760px;
+}
+
+.celebrations__inner .section-title {
+  color: var(--marble-ivory);
+  margin-bottom: 24px;
+}
+
+.celebrations__desc {
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 40px;
+  max-width: 600px;
+}
+
+@media (max-width: 768px) {
+  .celebrations {
+    min-height: 70vh;
+    padding: 80px 0;
+  }
+  
+  .celebrations__overlay {
+    background: linear-gradient(
+      to top,
+      rgba(10, 17, 26, 0.9) 0%,
+      rgba(10, 17, 26, 0.7) 50%,
+      rgba(10, 17, 26, 0.3) 100%
+    );
+  }
+  
+  .celebrations__inner .section-title {
+    font-size: 2.2rem;
+  }
+}

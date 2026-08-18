@@ -1,0 +1,116 @@
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  padding: 22px 0;
+  transition: background 0.35s ease, padding 0.35s ease, box-shadow 0.35s ease;
+}
+
+.nav--scrolled {
+  background: rgba(10, 17, 26, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 14px 0;
+  border-bottom: 1px solid var(--glass-border-dark);
+  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.3);
+}
+
+.nav__inner {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.nav__mark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  color: var(--marble-ivory);
+  font-size: 1.2rem;
+}
+
+.nav__mark-u {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--palace-gold);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--palace-gold);
+  font-size: 1rem;
+}
+
+.nav__mark-text em { color: var(--palace-gold); font-style: italic; }
+
+.nav__links {
+  display: flex;
+  gap: 26px;
+  margin-left: auto;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  color: var(--marble-ivory);
+}
+
+.nav__links a { 
+  opacity: 0.85; 
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  position: relative; 
+}
+
+.nav__links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0; right: 0;
+  height: 1px;
+  background: var(--palace-gold);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.nav__links a:hover,
+.nav__links a.active { 
+  opacity: 1; 
+  color: var(--palace-gold); 
+  text-shadow: 0 0 12px var(--palace-gold-glow); 
+}
+
+.nav__links a:hover::after,
+.nav__links a.active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.nav__cta { font-size: 0.78rem; padding: 10px 22px; }
+
+.nav__burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  margin-left: auto;
+}
+
+.nav__burger span {
+  width: 24px;
+  height: 1.5px;
+  background: var(--marble-ivory);
+}
+
+.nav__mobile {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 20px 28px 28px;
+  background: rgba(14, 27, 44, 0.97);
+  color: var(--marble-ivory);
+}
+
+@media (max-width: 860px) {
+  .nav__links, .nav__cta { display: none; }
+  .nav__burger { display: flex; }
+}

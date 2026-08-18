@@ -1,0 +1,112 @@
+.stays {
+  background: var(--ink-night);
+  color: var(--white);
+  padding: 120px 0;
+}
+
+.stays__header {
+  max-width: 700px;
+  margin-bottom: 80px;
+}
+
+.stays__header .section-title {
+  color: var(--marble-ivory);
+}
+
+.stays__intro {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #a0aab8;
+  margin-top: 24px;
+}
+
+.stays__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+@media (max-width: 1024px) {
+  .stays__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .stays__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.stay-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.stay-card__image-wrap {
+  position: relative;
+  border-radius: var(--arch-radius);
+  overflow: hidden;
+  border: 1px solid var(--palace-gold-glow);
+  background: var(--marble-ivory);
+  padding: 8px; /* For the double border effect */
+  margin-bottom: 24px;
+  aspect-ratio: 4/3;
+}
+
+.stay-card__image-wrap::before {
+  content: '';
+  position: absolute;
+  top: 8px; left: 8px; right: 8px; bottom: 8px;
+  border-radius: 999px 999px 2px 2px;
+  border: 1px solid var(--palace-gold);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.stay-card__image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 999px 999px 2px 2px;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.stay-card:hover .stay-card__image-wrap img {
+  transform: scale(1.05);
+}
+
+.stay-card__title {
+  color: var(--marble-ivory);
+  font-size: 1.8rem;
+  margin-bottom: 12px;
+}
+
+.stay-card__desc {
+  color: #a0aab8;
+  line-height: 1.5;
+  margin-bottom: 32px;
+  font-size: 1rem;
+  flex-grow: 1;
+}
+
+.stay-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 24px;
+}
+
+.stay-card__price {
+  color: var(--palace-gold-soft);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-style: italic;
+}
+
+.stay-card__footer .btn {
+  padding: 10px 24px;
+  font-size: 0.8rem;
+}
