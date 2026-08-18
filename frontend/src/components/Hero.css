@@ -139,5 +139,9 @@
 
 @media (max-width: 640px) {
   .hero__content { padding-top: 130px; padding-bottom: 110px; }
+  .hero__title { font-size: clamp(2.2rem, 10vw, 3.2rem); margin-left: 0; }
+  .hero__sub { font-size: 1rem; margin-top: 16px; }
+  .hero__actions { flex-direction: column; width: 100%; align-items: stretch; }
+  .hero__actions .btn { width: 100%; text-align: center; }
   .hero__cue { display: none; }
 }

@@ -61,6 +61,13 @@
 
 @media (max-width: 640px) {
   .highlights { padding: 80px 0 60px; }
-  .highlight-card { flex-basis: 210px; }
-  .highlight-card__frame { height: 260px; }
+  .highlights__strip {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 0 20px;
+    overflow-x: hidden;
+  }
+  .highlight-card { flex: auto; width: 100%; }
+  .highlight-card__frame { height: 320px; }
 }
