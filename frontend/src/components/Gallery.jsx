@@ -1,6 +1,7 @@
+import { useEffect, useState } from 'react'
 import './Gallery.css'
 
-const GALLERY_IMAGES = [
+const INITIAL_GALLERY = [
   {
     id: 'g1',
     src: '/images/image-e567bff8.jpg',
@@ -29,6 +30,19 @@ const GALLERY_IMAGES = [
 ]
 
 export default function Gallery() {
+  const [images, setImages] = useState(INITIAL_GALLERY)
+
+  useEffect(() => {
+    fetch('/api/gallery')
+      .then((res) => res.json())
+      .then((data) => {
+        if (Array.isArray(data) && data.length > 0) {
+          setImages(data)
+        }
+      })
+      .catch((err) => console.error('Failed to load gallery:', err))
+  }, [])
+
   return (
     <section className="gallery">
       <div className="container gallery__header animate-fade-up">
@@ -38,9 +52,9 @@ export default function Gallery() {
       </div>
 
       <div className="gallery__strip">
-        {GALLERY_IMAGES.map((img, i) => (
-          <div key={img.id} className="gallery__item animate-fade-up" style={{ animationDelay: `${i * 0.1 + 0.2}s` }}>
-            <img src={img.src} alt={img.alt} loading="lazy" />
+        {images.map((img, i) => (
+          <div key={img.id || i} className="gallery__item animate-fade-up" style={{ animationDelay: `${i * 0.1 + 0.2}s` }}>
+            <img src={img.src} alt={img.alt || 'Udaipur View'} loading="lazy" />
             <div className="gallery__overlay"></div>
           </div>
         ))}
@@ -48,3 +62,4 @@ export default function Gallery() {
     </section>
   )
 }
+

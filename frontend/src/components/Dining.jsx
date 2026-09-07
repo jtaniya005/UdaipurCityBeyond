@@ -1,6 +1,7 @@
+import { useEffect, useState } from 'react'
 import './Dining.css'
 
-const DINING_ITEMS = [
+const INITIAL_DINING = [
   {
     id: 'lakeside',
     category: 'Lakeside',
@@ -22,6 +23,19 @@ const DINING_ITEMS = [
 ]
 
 export default function Dining() {
+  const [diningItems, setDiningItems] = useState(INITIAL_DINING)
+
+  useEffect(() => {
+    fetch('/api/dining')
+      .then((res) => res.json())
+      .then((data) => {
+        if (Array.isArray(data) && data.length > 0) {
+          setDiningItems(data)
+        }
+      })
+      .catch((err) => console.error('Failed to load dining:', err))
+  }, [])
+
   return (
     <section id="dining" className="dining">
       <div className="container dining__inner">
@@ -35,8 +49,8 @@ export default function Dining() {
           </p>
           
           <div className="dining__list">
-            {DINING_ITEMS.map((item, i) => (
-              <div key={item.id} className="dining-item animate-fade-up" style={{ animationDelay: `${i * 0.1 + 0.3}s` }}>
+            {diningItems.map((item, i) => (
+              <div key={item.id || i} className="dining-item animate-fade-up" style={{ animationDelay: `${i * 0.1 + 0.3}s` }}>
                 <p className="eyebrow dining-item__category">{item.category}</p>
                 <h3 className="dining-item__title">{item.title}</h3>
                 <p className="dining-item__desc">{item.desc}</p>
@@ -58,3 +72,4 @@ export default function Dining() {
     </section>
   )
 }
+

@@ -49,7 +49,7 @@ export default function Contact() {
           ))}
         </div>
 
-      <div className="container contact__grid">
+        <div className="contact__grid">
         <div className="animate-fade-up" style={{ animationDelay: '0.2s' }}>
           <p className="eyebrow eyebrow--light">Start Planning</p>
           <h2 className="section-title contact__title">Book your royal Rajasthan experience today.</h2>
@@ -59,7 +59,9 @@ export default function Contact() {
           </p>
           <div className="contact__direct">
             <a href="mailto:journeys@udaipurcitybeyond.com">journeys@udaipurcitybeyond.com</a>
-            <a href="tel:+911234567890">+91 12345 67890</a>
+            <a href="tel:+919116372677">+91 91163 72677</a>
+            <a href="tel:+917000540387">+91 70005 40387</a>
+            <a href="https://instagram.com/udaipurcitybeyond" target="_blank" rel="noopener noreferrer">@udaipurcitybeyond</a>
           </div>
         </div>
 

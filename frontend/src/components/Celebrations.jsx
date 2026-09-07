@@ -21,7 +21,7 @@ export default function Celebrations() {
             Boat arrivals, palace mehndis, and sundowner sangeets, coordinated with 
             the city's best venues end to end.
           </p>
-          <button className="btn solid">Plan Your Wedding</button>
+          <a href="#contact" className="btn solid">Plan Your Wedding</a>
         </div>
       </div>
     </section>

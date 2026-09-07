@@ -4,33 +4,48 @@ body.has-custom-cursor * {
   cursor: none !important;
 }
 
-.custom-cursor {
+/* Sharp inner golden dot */
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  background-color: var(--palace-gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 100000;
+  box-shadow: 0 0 8px var(--palace-gold-glow);
+  transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s ease;
+}
+
+.cursor-dot--hover {
+  background-color: var(--palace-gold-soft);
+  transform: translate3d(0, 0, 0) translate(-50%, -50%) scale(1.4) !important;
+}
+
+/* Elegant trailing outer ring */
+.cursor-ring {
   position: fixed;
   top: 0;
   left: 0;
   width: 32px;
   height: 32px;
-  border: 1px solid var(--palace-gold);
+  border: 1.5px solid rgba(212, 175, 55, 0.6);
   border-radius: 50%;
   pointer-events: none;
   z-index: 99999;
-  transform: translate3d(-50%, -50%, 0);
-  transition: width 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), 
-              height 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), 
-              background 0.3s ease,
-              border-color 0.3s ease;
-  margin-left: -16px;
-  margin-top: -16px;
-  mix-blend-mode: difference;
+  transition: width 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+              height 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+              border-color 0.3s ease,
+              background-color 0.3s ease,
+              box-shadow 0.3s ease;
 }
 
-.custom-cursor--hover {
-  width: 64px;
-  height: 64px;
-  margin-left: -32px;
-  margin-top: -32px;
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.4);
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
+.cursor-ring--hover {
+  width: 48px;
+  height: 48px;
+  border-color: var(--palace-gold);
+  background-color: rgba(212, 175, 55, 0.12);
+  box-shadow: 0 0 16px var(--palace-gold-glow);
 }

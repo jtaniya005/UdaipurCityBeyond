@@ -2,10 +2,9 @@ import { useEffect, useState } from 'react'
 import './Navbar.css'
 
 const LINKS = [
-  { label: 'Landmarks', href: '#landmarks' },
+  { label: 'Highlights', href: '#landmarks' },
   { label: 'Stays', href: '#stays' },
   { label: 'Dining', href: '#dining' },
-  { label: 'Celebrations', href: '#celebrations' },
   { label: 'Journal', href: '#journal' },
   { label: 'Contact', href: '#contact' },
 ]

@@ -35,7 +35,7 @@ export default function Hero() {
       </svg>
 
       <div className="hero__content container">
-        <p className="hero__eyebrow animate-fade-up" style={{ animationDelay: '1.4s' }}>City of Lakes · Rajasthan</p>
+        <p className="hero__eyebrow animate-fade-up" style={{ animationDelay: '1.4s' }}>Luxury Heritage Experiences</p>
         <h1 className="hero__title">
           <span className="hero-word" style={{ animationDelay: '1.6s' }}>Beyond</span>{' '}
           <span className="hero-word" style={{ animationDelay: '1.7s' }}>the</span>{' '}
@@ -44,12 +44,12 @@ export default function Hero() {
           <em className="hero-word" style={{ animationDelay: '2.1s' }}>Udaipur.</em>
         </h1>
         <p className="hero__sub animate-fade-up" style={{ animationDelay: '2.4s' }}>
-          Palaces lit gold at dusk, boats drifting across Lake Pichola, and evenings
-          that feel written for you. Curated heritage journeys through the City of Lakes.
+          Where heritage, luxury, and culture come together in perfect harmony.
+          Palaces lit gold at dusk, private boat cruises across Lake Pichola, and bespoke royal itineraries.
         </p>
         <div className="hero__actions animate-fade-up" style={{ animationDelay: '2.6s' }}>
           <a href="#contact" className="btn solid">Book Your Royal Experience</a>
-          <a href="#experiences" className="btn">Explore the Journey</a>
+          <a href="#landmarks" className="btn">Explore the Journey</a>
         </div>
       </div>
 

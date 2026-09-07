@@ -1,6 +1,7 @@
+import { useEffect, useState } from 'react'
 import './Highlights.css'
 
-const ITEMS = [
+const INITIAL_ITEMS = [
   {
     id: 'landmarks',
     title: 'Iconic Landmarks',
@@ -34,6 +35,25 @@ const ITEMS = [
 ]
 
 export default function Highlights() {
+  const [items, setItems] = useState(INITIAL_ITEMS)
+
+  useEffect(() => {
+    fetch('/api/experiences')
+      .then((res) => res.json())
+      .then((data) => {
+        if (Array.isArray(data) && data.length > 0) {
+          const mapped = data.map((exp) => ({
+            id: exp.category ? exp.category.toLowerCase() : `exp-${exp.id}`,
+            title: exp.title,
+            sub: exp.tagline || exp.description || exp.category,
+            img: exp.image_url || '/images/image-bf13cf75.jpg',
+          }))
+          setItems(mapped)
+        }
+      })
+      .catch((err) => console.error('Failed to load highlights:', err))
+  }, [])
+
   return (
     <section id="landmarks" className="highlights">
       <div className="container highlights__head">
@@ -42,9 +62,9 @@ export default function Highlights() {
         <hr className="rule" />
       </div>
 
-      <div className="highlights__strip">
-        {ITEMS.map((item, i) => (
-          <a href={`#${item.id}`} key={item.id} className="highlight-card animate-fade-up" style={{ animationDelay: `${i * 0.15}s` }}>
+      <div className="highlights__strip container">
+        {items.map((item, i) => (
+          <a href={`#${item.id}`} key={item.id || i} className="highlight-card animate-fade-up" style={{ animationDelay: `${i * 0.15}s` }}>
             <div className="arch-frame highlight-card__frame">
               <img src={item.img} alt={item.title} loading="lazy" />
             </div>
@@ -56,3 +76,4 @@ export default function Highlights() {
     </section>
   )
 }
+

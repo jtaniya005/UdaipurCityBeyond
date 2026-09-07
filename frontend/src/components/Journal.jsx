@@ -1,6 +1,7 @@
+import { useEffect, useState } from 'react'
 import './Journal.css'
 
-const STORIES = [
+const INITIAL_STORIES = [
   {
     tag: 'Heritage',
     title: 'Inside the City Palace: eleven courtyards, one dynasty',
@@ -19,6 +20,19 @@ const STORIES = [
 ]
 
 export default function Journal() {
+  const [stories, setStories] = useState(INITIAL_STORIES)
+
+  useEffect(() => {
+    fetch('/api/journal')
+      .then((res) => res.json())
+      .then((data) => {
+        if (Array.isArray(data) && data.length > 0) {
+          setStories(data)
+        }
+      })
+      .catch((err) => console.error('Failed to load journal:', err))
+  }, [])
+
   return (
     <section id="journal" className="journal">
       <div className="container journal__head">
@@ -27,8 +41,8 @@ export default function Journal() {
         <hr className="rule" />
       </div>
       <div className="container journal__grid">
-        {STORIES.map((s, i) => (
-          <article key={s.title} className="journal-card animate-fade-up" style={{ animationDelay: `${i * 0.15}s` }}>
+        {stories.map((s, i) => (
+          <article key={s.id || s.title || i} className="journal-card animate-fade-up" style={{ animationDelay: `${i * 0.15}s` }}>
             <div className="arch-frame journal-card__frame">
               <img src={s.img} alt={s.title} loading="lazy" />
             </div>
@@ -40,3 +54,4 @@ export default function Journal() {
     </section>
   )
 }
+

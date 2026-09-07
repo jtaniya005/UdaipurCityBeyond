@@ -9,7 +9,7 @@ const POINTS = [
 
 export default function LikeNeverBefore() {
   return (
-    <section id="stays" className="lnb">
+    <section id="why-us" className="lnb">
       <div className="container lnb__grid">
         <div className="lnb__text">
           <h2 className="section-title lnb__title animate-fade-up">Udaipur, like never before.</h2>

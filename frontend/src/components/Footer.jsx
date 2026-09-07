@@ -1,6 +1,6 @@
 import './Footer.css'
 
-export default function Footer() {
+export default function Footer({ onOpenAdmin }) {
   return (
     <footer className="footer">
       <div className="container footer__content">
@@ -31,17 +31,32 @@ export default function Footer() {
             <a href="#journal">Journal</a>
           </nav>
           <div className="footer__socials">
-            <a href="#">Instagram</a>
-            <a href="#">Twitter</a>
-            <a href="#">Pinterest</a>
+            <a href="https://instagram.com/udaipurcitybeyond" target="_blank" rel="noopener noreferrer">Instagram (@udaipurcitybeyond)</a>
           </div>
         </div>
         
         <div className="footer__copy-bar">
-          <p>© {new Date().getFullYear()} UdaipurCityBeyond. All rights reserved.</p>
+          <p>
+            © {new Date().getFullYear()} UdaipurCityBeyond. All rights reserved. •{' '}
+            <button
+              onClick={onOpenAdmin}
+              style={{
+                background: 'none',
+                border: 'none',
+                color: 'var(--palace-gold-soft)',
+                cursor: 'pointer',
+                fontFamily: 'inherit',
+                fontSize: 'inherit',
+                textDecoration: 'underline',
+              }}
+            >
+              Concierge Admin Portal
+            </button>
+          </p>
           <a href="#top" className="footer__back-to-top">Back to Top ↑</a>
         </div>
       </div>
     </footer>
   )
 }
+
