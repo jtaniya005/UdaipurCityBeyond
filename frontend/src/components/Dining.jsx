@@ -1,51 +1,38 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import './Dining.css'
 
-const INITIAL_DINING = [
+const INCLUDED_MEALS = [
   {
-    id: 'lakeside',
-    category: 'Lakeside',
-    title: 'Sunset Tasting Table',
-    desc: "A private table at the water's edge as the City Palace turns gold."
+    id: 'breakfast',
+    category: 'Included Daily (MAP Plan)',
+    title: 'Daily Fresh Buffet Breakfast',
+    desc: 'Hot, freshly cooked Rajasthani & continental breakfast options served every morning at our stay before daily explorations.'
   },
   {
-    id: 'rooftop',
-    category: 'Rooftop',
-    title: 'Old City Rooftop Grill',
-    desc: 'Kebabs, cocktails, and the whole skyline of domes below you.'
+    id: 'dinner',
+    category: 'Included Daily (MAP Plan)',
+    title: 'Homestyle Group Dinners',
+    desc: 'Hearty, authentic homestyle dinners served at our stay’s courtyard or terrace — dal baati churma, seasonal gravies, fresh rotis, & sweets.'
   },
   {
-    id: 'home',
-    category: 'Home Kitchen',
-    title: "A Family's Rajasthani Thali",
-    desc: 'Lunch in a local home — dal baati, gatte ki sabzi, and stories.'
+    id: 'street-food',
+    category: 'Curated Food Crawl',
+    title: 'Fateh Sagar & Old City Food Walk',
+    desc: 'Evening group food crawl exploring Udaipur’s legendary kulhad coffee, kachori stalls, and street delights along the lake promenade.'
   }
 ]
 
 export default function Dining() {
-  const [diningItems, setDiningItems] = useState(INITIAL_DINING)
-
-  useEffect(() => {
-    fetch('/api/dining')
-      .then((res) => res.json())
-      .then((data) => {
-        if (Array.isArray(data) && data.length > 0) {
-          setDiningItems(data)
-        }
-      })
-      .catch((err) => console.error('Failed to load dining:', err))
-  }, [])
+  const [diningItems] = useState(INCLUDED_MEALS)
 
   return (
     <section id="dining" className="dining">
       <div className="container dining__inner">
         <div className="dining__content animate-fade-up">
-          <p className="eyebrow">Eat</p>
-          <h2 className="section-title">Udaipur, one table at a time.</h2>
+          <p className="eyebrow">Homestyle Meals &amp; Group Feasts</p>
+          <h2 className="section-title">Fresh Meals Included (MAP Plan)</h2>
           <p className="dining__intro">
-            We skip the tourist menus. Every dinner on your itinerary is somewhere 
-            we'd send our own family — a rooftop, a home kitchen, or a table that 
-            only exists for one evening.
+            Every 3N/4D getaway includes full <strong>MAP Plan coverage</strong> — daily fresh breakfast and warm homestyle group dinners prepared with love, zero third-party cuts, plus an evening local street food walk.
           </p>
           
           <div className="dining__list">
@@ -63,7 +50,7 @@ export default function Dining() {
           <div className="dining__image-wrap">
             <img 
               src="/images/image-babc2007.jpg" 
-              alt="Sunset boat on Lake Pichola" 
+              alt="Group dining and sunset lake view" 
               loading="lazy"
             />
           </div>
@@ -72,4 +59,3 @@ export default function Dining() {
     </section>
   )
 }
-

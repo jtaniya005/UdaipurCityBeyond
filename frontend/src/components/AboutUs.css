@@ -1,0 +1,94 @@
+.about-us {
+  padding: 90px 0;
+  background: var(--ink-night);
+  color: var(--marble-ivory);
+  position: relative;
+}
+
+.about-us__inner {
+  padding: 60px 48px;
+  border-radius: 20px;
+  border: 1px solid var(--glass-border-dark);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+}
+
+@media (max-width: 640px) {
+  .about-us__inner {
+    padding: 36px 20px;
+  }
+}
+
+.about-us__head {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.about-us__quote-box {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto 54px;
+  text-align: center;
+  padding: 32px 40px;
+  background: rgba(212, 175, 55, 0.04);
+  border: 1px solid var(--palace-gold-glow);
+  border-radius: 16px;
+}
+
+.quote-mark {
+  font-family: var(--font-display);
+  font-size: 5rem;
+  color: var(--palace-gold);
+  opacity: 0.3;
+  line-height: 0;
+  position: absolute;
+  top: 24px;
+  left: 20px;
+}
+
+.about-us__quote {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+  line-height: 1.5;
+  color: var(--palace-gold-soft);
+  font-style: italic;
+  margin: 0;
+}
+
+.about-us__pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 32px;
+}
+
+.about-pillar {
+  text-align: center;
+  padding: 24px 20px;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.about-pillar:hover {
+  transform: translateY(-4px);
+  border-color: var(--palace-gold);
+}
+
+.about-pillar__icon {
+  font-size: 2.2rem;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.about-pillar h3 {
+  color: var(--marble-ivory);
+  font-size: 1.25rem;
+  margin-bottom: 10px;
+}
+
+.about-pillar p {
+  color: rgba(247, 243, 236, 0.75);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0;
+}

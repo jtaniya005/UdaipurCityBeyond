@@ -2,10 +2,10 @@ import { useState } from 'react'
 import './Contact.css'
 
 const PERKS = [
-  { label: 'Personalized Itineraries' },
-  { label: '24/7 Concierge Support' },
-  { label: 'Exclusive Access' },
-  { label: 'Memories to Cherish' },
+  { label: 'Curated Heritage Stays' },
+  { label: 'Group Retreats & Departure Batches' },
+  { label: '24/7 Resident Host Support' },
+  { label: 'Verified & Decorous Community' },
 ]
 
 const initialForm = { name: '', email: '', dates: '', message: '' }
@@ -51,17 +51,20 @@ export default function Contact() {
 
         <div className="contact__grid">
         <div className="animate-fade-up" style={{ animationDelay: '0.2s' }}>
-          <p className="eyebrow eyebrow--light">Start Planning</p>
-          <h2 className="section-title contact__title">Book your royal Rajasthan experience today.</h2>
+          <p className="eyebrow eyebrow--light">Get In Touch</p>
+          <h2 className="section-title contact__title">Plan your retreat or partner with us.</h2>
           <p className="contact__copy">
-            Tell us your dates and what you're dreaming of — a lakeside dinner,
-            a private palace tour, a slow week of wandering. We'll build the rest.
+            Connecting verified urban professionals, students, and youth travel circles with authentic heritage stays. 
+            Speak directly with our Trip Hosts &amp; Founders today.
           </p>
           <div className="contact__direct">
-            <a href="mailto:journeys@udaipurcitybeyond.com">journeys@udaipurcitybeyond.com</a>
-            <a href="tel:+919116372677">+91 91163 72677</a>
-            <a href="tel:+917000540387">+91 70005 40387</a>
-            <a href="https://instagram.com/udaipurcitybeyond" target="_blank" rel="noopener noreferrer">@udaipurcitybeyond</a>
+            <div style={{ marginBottom: '12px' }}>
+              <strong style={{ color: 'var(--palace-gold-soft)', display: 'block', fontSize: '0.9rem', marginBottom: '4px' }}>FOUNDERS &amp; TRIP HOSTS</strong>
+              <span>Akshat Jain &amp; Bhavesh Sharma</span>
+            </div>
+            <a href="https://wa.me/919116372677" target="_blank" rel="noopener noreferrer">💬 WhatsApp / Call: +91 91163 72677</a>
+            <a href="https://wa.me/917000540387" target="_blank" rel="noopener noreferrer">💬 WhatsApp / Call: +91 70005 40387</a>
+            <a href="https://instagram.com/udaipurcitybeyond" target="_blank" rel="noopener noreferrer">📸 Instagram: @udaipurcitybeyond</a>
           </div>
         </div>
 

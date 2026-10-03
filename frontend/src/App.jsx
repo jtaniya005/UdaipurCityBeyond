@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react'
 import Navbar from './components/Navbar.jsx'
 import Hero from './components/Hero.jsx'
-import Highlights from './components/Highlights.jsx'
+import AboutUs from './components/AboutUs.jsx'
+import Itinerary from './components/Itinerary.jsx'
+import Pricing from './components/Pricing.jsx'
 import Stays from './components/Stays.jsx'
 import Dining from './components/Dining.jsx'
+import Partner from './components/Partner.jsx'
 import Gallery from './components/Gallery.jsx'
 import LikeNeverBefore from './components/LikeNeverBefore.jsx'
-import Journal from './components/Journal.jsx'
 import Contact from './components/Contact.jsx'
 import Footer from './components/Footer.jsx'
 import Preloader from './components/Preloader.jsx'
@@ -57,17 +59,17 @@ export default function App() {
       <Navbar onOpenAdmin={() => setShowAdmin(true)} />
       <main>
         <Hero />
-        <Highlights />
+        <AboutUs />
+        <Itinerary />
+        <Pricing />
         <Stays />
         <Dining />
+        <Partner />
         <Gallery />
         <LikeNeverBefore />
-        <Journal />
         <Contact />
       </main>
       <Footer onOpenAdmin={() => setShowAdmin(true)} />
     </>
   )
 }
-
-

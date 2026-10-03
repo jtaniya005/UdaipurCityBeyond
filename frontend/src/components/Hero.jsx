@@ -35,21 +35,20 @@ export default function Hero() {
       </svg>
 
       <div className="hero__content container">
-        <p className="hero__eyebrow animate-fade-up" style={{ animationDelay: '1.4s' }}>Luxury Heritage Experiences</p>
-        <h1 className="hero__title">
-          <span className="hero-word" style={{ animationDelay: '1.6s' }}>Beyond</span>{' '}
-          <span className="hero-word" style={{ animationDelay: '1.7s' }}>the</span>{' '}
-          <span className="hero-word" style={{ animationDelay: '1.8s' }}>Ordinary,</span><br />
-          <em className="hero-word" style={{ animationDelay: '2.0s' }}>Beyond</em>{' '}
-          <em className="hero-word" style={{ animationDelay: '2.1s' }}>Udaipur.</em>
-        </h1>
-        <p className="hero__sub animate-fade-up" style={{ animationDelay: '2.4s' }}>
-          Where heritage, luxury, and culture come together in perfect harmony.
-          Palaces lit gold at dusk, private boat cruises across Lake Pichola, and bespoke royal itineraries.
+        <p className="hero__eyebrow animate-fade-up" style={{ animationDelay: '1.4s' }}>
+          Curated Group Retreats • Boutique Stays • Experiential Travel
         </p>
-        <div className="hero__actions animate-fade-up" style={{ animationDelay: '2.6s' }}>
-          <a href="#contact" className="btn solid">Book Your Royal Experience</a>
-          <a href="#landmarks" className="btn">Explore the Journey</a>
+        <h1 className="hero__title">
+          <span className="hero-word" style={{ animationDelay: '1.6s' }}>Udaipur</span>{' '}
+          <span className="hero-word" style={{ animationDelay: '1.7s' }}>City</span>{' '}
+          <em className="hero-word" style={{ animationDelay: '1.9s' }}>&amp; Beyond</em>
+        </h1>
+        <p className="hero__sub animate-fade-up" style={{ animationDelay: '2.2s' }}>
+          We curate immersive 3N/4D group getaways for young professionals, student groups, and travel enthusiasts looking for authentic heritage, serene lakes, and acoustic mountain nights in Udaipur.
+        </p>
+        <div className="hero__actions animate-fade-up" style={{ animationDelay: '2.5s' }}>
+          <a href="#contact" className="btn solid">Join Our Next Batch</a>
+          <a href="#itinerary" className="btn">Explore 3N/4D Itinerary</a>
         </div>
       </div>
 

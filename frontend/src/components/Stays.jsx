@@ -1,54 +1,46 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import './Stays.css'
 
-const INITIAL_STAYS = [
+const BOUTIQUE_STAYS = [
   {
-    id: 'stay-1',
-    title: 'The Lake-Facing Haveli Suite',
-    desc: "A restored 19th-century haveli on Pichola's eastern ghats, five rooms, one rooftop table.",
-    price: 'From ₹32,000 / night',
+    id: 'stay-badi',
+    title: 'Badi & Rampura Scenic Villa Retreat',
+    location: 'Badi / Rampura Foothills',
+    desc: 'Nestled near Badi Lake with open courtyards, mountain views, lawn area for acoustic bonfire nights, and spacious AC rooms.',
+    tag: 'Includes MAP Plan (Breakfast & Dinner)',
+    img: '/images/image-b4826d87.jpg'
+  },
+  {
+    id: 'stay-haveli',
+    title: 'Old City Heritage Haveli',
+    location: 'Old City Ghats',
+    desc: 'A restored heritage property featuring lake-view balconies, traditional jharokhas, and rooftop group dining under the stars.',
+    tag: 'Includes MAP Plan (Breakfast & Dinner)',
     img: '/images/image-e7f9a4e3.jpg'
   },
   {
-    id: 'stay-2',
-    title: 'The Floating Palace Retreat',
-    desc: "A private island stay reached only by boat — the city's most requested address.",
-    price: 'From ₹68,000 / night',
+    id: 'stay-lake-retreat',
+    title: 'Lakeside Boutique Retreat',
+    location: 'Pichola & Swaroop Sagar Rim',
+    desc: 'Charming boutique stays with lawn access, terrace sunset lounges, and 24/7 resident host support.',
+    tag: 'Includes MAP Plan (Breakfast & Dinner)',
     img: '/images/image-babc2007.jpg'
-  },
-  {
-    id: 'stay-3',
-    title: 'Garden Courtyard Retreat',
-    desc: 'A quieter option outside the old city, wrapped in mango orchards and open sky.',
-    price: 'From ₹19,000 / night',
-    img: '/images/image-b4826d87.jpg'
   }
 ]
 
 export default function Stays() {
-  const [staysList, setStaysList] = useState(INITIAL_STAYS)
-
-  useEffect(() => {
-    fetch('/api/stays')
-      .then((res) => res.json())
-      .then((data) => {
-        if (Array.isArray(data) && data.length > 0) {
-          setStaysList(data)
-        }
-      })
-      .catch((err) => console.error('Failed to load stays:', err))
-  }, [])
+  const [staysList] = useState(BOUTIQUE_STAYS)
 
   return (
     <section id="stays" className="stays">
       <div className="container">
         <div className="stays__header animate-fade-up">
-          <p className="eyebrow eyebrow--light">Sleep</p>
-          <h2 className="section-title">Signature Stays</h2>
+          <p className="eyebrow eyebrow--light">Handpicked Accommodations</p>
+          <h2 className="section-title">Boutique Stays &amp; Scenic Villas</h2>
           <hr className="rule" />
           <p className="stays__intro">
-            We work with a short list of heritage properties across Udaipur — hand picked,<br />
-            not aggregated — and match each guest to the right one.
+            We host our retreat batches exclusively at handpicked boutique stays and scenic villas in <strong>Badi, Rampura</strong>, and <strong>Old City heritage properties</strong>.<br />
+            <strong>All stays include MAP Plan:</strong> Daily fresh breakfast &amp; homestyle group dinners included with zero extra charges.
           </p>
         </div>
 
@@ -59,11 +51,12 @@ export default function Stays() {
                 <img src={stay.img} alt={stay.title} loading="lazy" />
               </div>
               <div className="stay-card__content">
+                <span className="stay-card__location">📍 {stay.location}</span>
                 <h3 className="stay-card__title">{stay.title}</h3>
                 <p className="stay-card__desc">{stay.desc}</p>
                 <div className="stay-card__footer">
-                  <span className="stay-card__price">{stay.price}</span>
-                  <a href="#contact" className="btn">Check Availability</a>
+                  <span className="stay-card__price">{stay.tag}</span>
+                  <a href="#contact" className="btn">Join Next Batch</a>
                 </div>
               </div>
             </div>
@@ -73,4 +66,3 @@ export default function Stays() {
     </section>
   )
 }
-

@@ -1,0 +1,224 @@
+.pricing {
+  padding: 110px 0;
+  background: linear-gradient(180deg, var(--ink-night-soft) 0%, var(--ink-night) 100%);
+  color: var(--marble-ivory);
+  position: relative;
+}
+
+.pricing__head {
+  max-width: 720px;
+  margin: 0 auto 54px;
+}
+
+.pricing__subtitle {
+  font-size: 1.1rem;
+  color: rgba(247, 243, 236, 0.8);
+  margin-top: 12px;
+}
+
+.pricing__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 32px;
+  margin-bottom: 60px;
+}
+
+.pricing-card {
+  padding: 36px 30px;
+  border-radius: 20px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pricing-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--palace-gold);
+  box-shadow: 0 16px 40px rgba(212, 175, 55, 0.18);
+}
+
+.pricing-card--popular {
+  border-color: var(--palace-gold);
+  box-shadow: 0 12px 36px rgba(212, 175, 55, 0.25);
+  background: rgba(18, 31, 45, 0.9);
+}
+
+.pricing-card__badge {
+  position: absolute;
+  top: -14px;
+  right: 24px;
+  background: var(--palace-gold);
+  color: var(--ink-night);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 14px;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4);
+}
+
+.pricing-card__title {
+  color: var(--white);
+  font-size: 1.7rem;
+  margin-bottom: 4px;
+}
+
+.pricing-card__sub {
+  font-size: 0.88rem;
+  color: var(--palace-gold-soft);
+  margin-bottom: 24px;
+}
+
+.pricing-card__price-box {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.pricing-card__amount {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 600;
+  color: var(--palace-gold);
+}
+
+.pricing-card__unit {
+  font-size: 0.95rem;
+  color: rgba(247, 243, 236, 0.7);
+}
+
+.pricing-card__features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 32px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pricing-card__features li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.94rem;
+  color: rgba(247, 243, 236, 0.85);
+}
+
+.pricing-card__check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  background: rgba(212, 175, 55, 0.15);
+  color: var(--palace-gold);
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+.pricing__inc-exc-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-bottom: 60px;
+}
+
+@media (max-width: 900px) {
+  .pricing__inc-exc-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.inc-box, .exc-box {
+  padding: 36px 30px;
+  border-radius: 18px;
+}
+
+.inc-box__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.inc-box__icon {
+  font-size: 1.5rem;
+}
+
+.inc-box__head h3 {
+  color: var(--white);
+  font-size: 1.5rem;
+}
+
+.inc-list, .exc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.inc-list li, .exc-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.96rem;
+  line-height: 1.5;
+  color: rgba(247, 243, 236, 0.85);
+}
+
+.inc-check {
+  color: #25D366;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.exc-cross {
+  color: #FF5252;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.pricing__callout {
+  padding: 48px 36px;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 24px;
+  border: 1px solid var(--palace-gold-glow);
+}
+
+.pricing__callout-text {
+  max-width: 680px;
+}
+
+.pricing__callout-text h3 {
+  color: var(--white);
+  font-size: 1.8rem;
+  margin-bottom: 8px;
+}
+
+.pricing__callout-text p {
+  color: rgba(247, 243, 236, 0.8);
+  font-size: 1.02rem;
+  margin: 0;
+}
+
+.pricing__callout-btns {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}

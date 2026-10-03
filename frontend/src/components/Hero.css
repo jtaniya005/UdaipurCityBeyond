@@ -48,7 +48,9 @@
   z-index: 2;
   padding-bottom: 150px;
   padding-top: 160px;
-  max-width: 800px;
+  max-width: 850px;
+  margin: 0 auto;
+  text-align: center;
 }
 
 .hero__eyebrow {
@@ -65,7 +67,6 @@
   line-height: 1.05;
   color: var(--white);
   text-shadow: 0 4px 32px rgba(0, 0, 0, 0.5);
-  margin-left: -4px; /* Optical alignment */
 }
 
 .hero-word {
@@ -94,11 +95,11 @@
 }
 
 .hero__sub {
-  margin-top: 24px;
+  margin: 24px auto 0;
   font-size: 1.1rem;
   line-height: 1.7;
   font-weight: 300;
-  max-width: 540px;
+  max-width: 620px;
   color: rgba(244, 236, 220, 0.88);
 }
 
@@ -107,6 +108,8 @@
   display: flex;
   gap: 16px;
   flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
 }
 
 .hero__cue {
