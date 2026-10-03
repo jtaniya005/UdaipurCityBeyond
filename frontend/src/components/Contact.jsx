@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { WhatsAppIcon, InstagramIcon } from './Icons.jsx'
 import './Contact.css'
 
 const PERKS = [
@@ -62,9 +63,15 @@ export default function Contact() {
               <strong style={{ color: 'var(--palace-gold-soft)', display: 'block', fontSize: '0.9rem', marginBottom: '4px' }}>FOUNDERS &amp; TRIP HOSTS</strong>
               <span>Akshat Jain &amp; Bhavesh Sharma</span>
             </div>
-            <a href="https://wa.me/919116372677" target="_blank" rel="noopener noreferrer">💬 WhatsApp / Call: +91 91163 72677</a>
-            <a href="https://wa.me/917000540387" target="_blank" rel="noopener noreferrer">💬 WhatsApp / Call: +91 70005 40387</a>
-            <a href="https://instagram.com/udaipurcitybeyond" target="_blank" rel="noopener noreferrer">📸 Instagram: @udaipurcitybeyond</a>
+            <a href="https://wa.me/919116372677" target="_blank" rel="noopener noreferrer">
+              <WhatsAppIcon width={20} height={20} style={{ marginRight: '8px' }} /> +91 91163 72677
+            </a>
+            <a href="https://wa.me/917000540387" target="_blank" rel="noopener noreferrer">
+              <WhatsAppIcon width={20} height={20} style={{ marginRight: '8px' }} /> +91 70005 40387
+            </a>
+            <a href="https://instagram.com/udaipurcitybeyond" target="_blank" rel="noopener noreferrer">
+              <InstagramIcon width={20} height={20} style={{ marginRight: '8px' }} /> @udaipurcitybeyond
+            </a>
           </div>
         </div>
 

@@ -73,6 +73,10 @@
   color: var(--palace-gold-soft);
 }
 
+.contact__direct a {
+  white-space: nowrap;
+}
+
 .contact__form {
   display: grid;
   gap: 18px;

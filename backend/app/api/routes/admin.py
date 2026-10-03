@@ -11,6 +11,7 @@ from app.models.experience import Experience
 from app.models.gallery import GalleryImage
 from app.models.image import ImageMedia
 from app.models.journal import JournalStory
+from app.models.package import Package
 from app.models.stay import Stay
 from app.models.user import User
 from app.schemas.booking import BookingOut
@@ -19,6 +20,7 @@ from app.schemas.experience import ExperienceCreate, ExperienceOut
 from app.schemas.gallery import GalleryCreate, GalleryOut
 from app.schemas.image import ImageOut
 from app.schemas.journal import JournalCreate, JournalOut
+from app.schemas.package import PackageCreate, PackageOut, PackageUpdate
 from app.schemas.stay import StayCreate, StayOut, StayUpdate
 
 router = APIRouter(dependencies=[Depends(get_current_user)])
@@ -249,6 +251,45 @@ def admin_delete_journal(story_id: int, db: Session = Depends(get_db)):
     if not story:
         raise HTTPException(status_code=404, detail="Journal story not found")
     db.delete(story)
+    db.commit()
+    return None
+
+
+# ==========================================
+# PACKAGES CRUD
+# ==========================================
+@router.get("/packages", response_model=list[PackageOut])
+def admin_list_packages(db: Session = Depends(get_db)):
+    return db.query(Package).order_by(Package.display_order.asc(), Package.id.asc()).all()
+
+
+@router.post("/packages", response_model=PackageOut, status_code=status.HTTP_201_CREATED)
+def admin_create_package(payload: PackageCreate, db: Session = Depends(get_db)):
+    pkg = Package(**payload.model_dump())
+    db.add(pkg)
+    db.commit()
+    db.refresh(pkg)
+    return pkg
+
+
+@router.put("/packages/{pkg_id}", response_model=PackageOut)
+def admin_update_package(pkg_id: int, payload: PackageUpdate, db: Session = Depends(get_db)):
+    pkg = db.query(Package).filter(Package.id == pkg_id).first()
+    if not pkg:
+        raise HTTPException(status_code=404, detail="Package not found")
+    for key, value in payload.model_dump(exclude_unset=True).items():
+        setattr(pkg, key, value)
+    db.commit()
+    db.refresh(pkg)
+    return pkg
+
+
+@router.delete("/packages/{pkg_id}", status_code=status.HTTP_204_NO_CONTENT)
+def admin_delete_package(pkg_id: int, db: Session = Depends(get_db)):
+    pkg = db.query(Package).filter(Package.id == pkg_id).first()
+    if not pkg:
+        raise HTTPException(status_code=404, detail="Package not found")
+    db.delete(pkg)
     db.commit()
     return None
 

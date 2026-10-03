@@ -1,3 +1,4 @@
+import { WhatsAppIcon, InstagramIcon } from './Icons.jsx'
 import './Footer.css'
 
 export default function Footer({ onOpenAdmin }) {
@@ -35,8 +36,12 @@ export default function Footer({ onOpenAdmin }) {
             <a href="#contact">Contact</a>
           </nav>
           <div className="footer__socials">
-            <a href="https://wa.me/919116372677" target="_blank" rel="noopener noreferrer">WhatsApp (+91 91163 72677)</a>
-            <a href="https://instagram.com/udaipurcitybeyond" target="_blank" rel="noopener noreferrer">Instagram (@udaipurcitybeyond)</a>
+            <a href="https://wa.me/919116372677" target="_blank" rel="noopener noreferrer">
+              <WhatsAppIcon width={16} height={16} style={{ marginRight: '6px' }} /> +91 91163 72677
+            </a>
+            <a href="https://instagram.com/udaipurcitybeyond" target="_blank" rel="noopener noreferrer">
+              <InstagramIcon width={16} height={16} style={{ marginRight: '6px' }} /> @udaipurcitybeyond
+            </a>
           </div>
         </div>
 

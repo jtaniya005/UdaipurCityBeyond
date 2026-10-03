@@ -4,7 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
-from app.api.routes import admin, auth, bookings, contact, dining, experiences, gallery, journal, stays
+from app.api.routes import admin, auth, bookings, contact, dining, experiences, gallery, journal, packages, stays
 from app.core.config import settings
 from app.db.database import Base, SessionLocal, engine
 from app.db.seed import seed_experiences
@@ -45,6 +45,7 @@ app.mount("/uploads", StaticFiles(directory=UPLOAD_DIR), name="uploads")
 
 app.include_router(auth.router, prefix="/api/auth", tags=["auth"])
 app.include_router(admin.router, prefix="/api/admin", tags=["admin"])
+app.include_router(packages.router, prefix="/api/packages", tags=["packages"])
 app.include_router(experiences.router, prefix="/api/experiences", tags=["experiences"])
 app.include_router(stays.router, prefix="/api/stays", tags=["stays"])
 app.include_router(dining.router, prefix="/api/dining", tags=["dining"])

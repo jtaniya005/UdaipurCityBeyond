@@ -222,3 +222,9 @@
   gap: 16px;
   flex-wrap: wrap;
 }
+
+.pricing__callout-btns .btn {
+  white-space: nowrap;
+  font-size: 0.88rem;
+  padding: 12px 24px;
+}

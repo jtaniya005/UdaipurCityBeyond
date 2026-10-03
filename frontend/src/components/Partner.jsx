@@ -1,3 +1,4 @@
+import { WhatsAppIcon, InstagramIcon } from './Icons.jsx'
 import './Partner.css'
 
 const WHY_PARTNER = [
@@ -99,7 +100,7 @@ export default function Partner() {
                     <p>{f.role}</p>
                   </div>
                   <a href={`https://wa.me/${f.phone}`} target="_blank" rel="noopener noreferrer" className="partner__wa-btn">
-                    <span>💬</span> {f.displayPhone}
+                    <WhatsAppIcon width={18} height={18} style={{ marginRight: '6px' }} /> {f.displayPhone}
                   </a>
                 </div>
               ))}
@@ -108,7 +109,7 @@ export default function Partner() {
             <div className="partner__social-connect">
               <span>Follow Our Journeys:</span>
               <a href="https://instagram.com/udaipurcitybeyond" target="_blank" rel="noopener noreferrer" className="partner__ig-link">
-                📸 @udaipurcitybeyond
+                <InstagramIcon width={18} height={18} style={{ marginRight: '6px', color: 'var(--palace-gold-soft)' }} /> @udaipurcitybeyond
               </a>
             </div>
           </div>

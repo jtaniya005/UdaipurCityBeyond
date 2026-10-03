@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { WhatsAppIcon } from './Icons.jsx'
 import './Pricing.css'
 
-const PACKAGES = [
+const DEFAULT_PACKAGES = [
   {
     id: 'triple',
     name: 'Triple Sharing',
@@ -80,7 +81,28 @@ const EXCLUSIONS = [
 ]
 
 export default function Pricing() {
-  const [activeTab, setActiveTab] = useState('packages')
+  const [packagesList, setPackagesList] = useState(DEFAULT_PACKAGES)
+
+  useEffect(() => {
+    fetch('/api/packages')
+      .then((res) => res.json())
+      .then((data) => {
+        if (Array.isArray(data) && data.length > 0) {
+          const mapped = data.map((pkg) => ({
+            id: pkg.id || pkg.name,
+            name: pkg.name,
+            subtitle: pkg.subtitle,
+            price: pkg.price,
+            unit: pkg.unit || 'per head',
+            badge: pkg.badge,
+            popular: pkg.is_popular,
+            features: typeof pkg.features === 'string' ? pkg.features.split(', ') : pkg.features,
+          }))
+          setPackagesList(mapped)
+        }
+      })
+      .catch((err) => console.error('Failed to load packages:', err))
+  }, [])
 
   return (
     <section id="packages" className="pricing">
@@ -96,7 +118,7 @@ export default function Pricing() {
 
         {/* Pricing Cards Grid */}
         <div className="pricing__grid">
-          {PACKAGES.map((pkg, idx) => (
+          {packagesList.map((pkg, idx) => (
             <div
               key={pkg.id}
               className={`pricing-card glass-panel-dark animate-fade-up ${pkg.popular ? 'pricing-card--popular' : ''}`}
@@ -112,7 +134,7 @@ export default function Pricing() {
               </div>
 
               <ul className="pricing-card__features">
-                {pkg.features.map((feat, fIdx) => (
+                {Array.isArray(pkg.features) && pkg.features.map((feat, fIdx) => (
                   <li key={fIdx}>
                     <span className="pricing-card__check">✓</span>
                     <span>{feat}</span>
@@ -135,7 +157,7 @@ export default function Pricing() {
           ))}
         </div>
 
-        {/* Inclusions & Exclusions Accordion Box */}
+        {/* Inclusions & Exclusions Box */}
         <div className="pricing__inc-exc-row">
           {/* Inclusions Box */}
           <div className="inc-box glass-panel-dark animate-fade-up" style={{ animationDelay: '0.4s' }}>
@@ -178,10 +200,10 @@ export default function Pricing() {
           </div>
           <div className="pricing__callout-btns">
             <a href="https://wa.me/919116372677" target="_blank" rel="noopener noreferrer" className="btn solid">
-              💬 WhatsApp: +91 91163 72677
+              <WhatsAppIcon width={18} height={18} style={{ marginRight: '6px' }} /> +91 91163 72677
             </a>
             <a href="https://wa.me/917000540387" target="_blank" rel="noopener noreferrer" className="btn">
-              💬 WhatsApp: +91 70005 40387
+              <WhatsAppIcon width={18} height={18} style={{ marginRight: '6px' }} /> +91 70005 40387
             </a>
           </div>
         </div>
